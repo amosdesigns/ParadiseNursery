@@ -1,24 +1,49 @@
 import { useState } from "react";
-
+import ProductList from './ProductList';
+import AboutUs from './AboutUs';
 import viteLogo from "/vite.svg";
 
 function App() {
+  const [showProductList, setShowProductList] = useState(false);
+
+  const handleGetStartedClick = () => {
+    setShowProductList(true);
+  };
+
+  const handleHomeClick = () => {
+    setShowProductList(false);
+  };
+
   return (
     <>
-      <div className="flex flex-col items-center justify-center min-h-screen bg-gray-100">
-        <div className="flex items-center gap-4 mb-8">
-          <a
-            href="https://vitejs.dev"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img src={viteLogo} className="h-24" alt="Vite logo" />
-          </a>
-        </div>
+      
         <h1 className="text-4xl font-bold mb-4">Welcome to Paradise Nursery</h1>
-      </div>
+      
     </>
   );
 }
 
 export default App;
+{/* <div className="app-container">
+      <div className={`landing-page ${showProductList ? 'fade-out' : ''}`}>
+        <div className="background-image"></div>
+        <div className="content">
+         <div className="landing_content">
+         <h1>Welcome To Paradise Nursery</h1>
+          <div className="divider"></div>
+          <p>Where Green Meets Serenity</p>
+         
+          <button className="get-started-button" onClick={handleGetStartedClick}>
+            Get Started
+          </button>
+         </div>
+          <div className="aboutus_container">
+          <AboutUs/>
+          </div>
+          </div>
+
+      </div>
+      <div className={`product-list-container ${showProductList ? 'visible' : ''}`}>
+        <ProductList onHomeClick={handleHomeClick}/>
+      </div>
+    </div> */}
