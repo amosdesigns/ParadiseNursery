@@ -3,6 +3,7 @@ import CartItem from "./CartItem";
 import plantsArray from "./data/plantsArray";
 import NarBar from "./NarBar";
 import CardProduct from "./Components/CardProduct";
+
 type Plant = {
   cost: string;
   name: string;
@@ -40,8 +41,15 @@ function ProductList({ onHomeClick }) {
     new Set(plantsArray.map((plant: { category: string }) => plant.category))
   );
 
-  const [selectedCategory, setSelectedCategory] = useState(categories[0]);
+  const plants = Array.from(
+    new Set(plantsArray.map((plant: { plants: Plant[] }) => plant.plants))
+  );
 
+  const [selectedCategory, setSelectedCategory] = useState( 0);
+
+
+
+ 
   const handleHomeClick = (e) => {
     e.preventDefault();
     onHomeClick();
@@ -64,13 +72,10 @@ function ProductList({ onHomeClick }) {
   };
   const handleChangeCategory = ( e ) => {
     e.preventDefault();
-    setSelectedCategory( categories[e.target.value] );
+    setSelectedCategory( e.target.value );
   };
 
-  useEffect(() => {
-    const selected = categories.indexOf(selectedCategory);
-    console.table( selected);
-  }, [selectedCategory]);
+  
 
   return (
     <div className="relative min-h-screen bg-green-100">
@@ -84,17 +89,15 @@ function ProductList({ onHomeClick }) {
       {!showCart ? (
         <div className="pt-40">
           <div className="flex flex-row gap-4">
-            {plantsArray.map( ( plant: Plant ) => {
-              const { name, image, description, cost, id } = plant?.plants;
-
+            {plants[selectedCategory].map((plant: Plant) => {
               return (
                 <CardProduct
-                  key={id}
-                  name={name}
-                  image={image}
-                  description={description}
-                  cost={cost}
-                  index={id}
+                  key={plant.id}
+                  name={plant.name}
+                  image={plant.image}
+                  description={plant.description}
+                  cost={plant.cost}
+                  index={plant.id}
                   handleAddToCart={handleCartClick}
                 />
               );
