@@ -1,12 +1,10 @@
 // store.js
 import { configureStore } from '@reduxjs/toolkit';
-import productsReducer from './Reducers/ProductsReducers';
-import cartReducer from './Reducers/CartSilce';
+import cartReducer from './Reducers/CartSlice';
 
 
 export default configureStore({
   reducer: {
-    products: productsReducer,
     cart: cartReducer
   },
 });

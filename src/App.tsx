@@ -6,7 +6,6 @@ function App() {
   const [showProductList, setShowProductList] = useState(false);
 
   const handleGetStartedClick = () => {
-    console.log("Get Started clicked");
     setShowProductList(true);
   };
 

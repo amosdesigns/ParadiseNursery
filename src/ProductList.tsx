@@ -1,19 +1,46 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, use } from "react";
 import CartItem from "./CartItem";
-
-import NarBar from "./NarBar";
 import plantsArray from "./data/plantsArray";
+import NarBar from "./NarBar";
+import CardProduct from "./Components/CardProduct";
 type Plant = {
   cost: string;
   name: string;
   description: string;
-  image: string
+  image: string;
+  id: string;
+};
+
+interface ProductListProps {
+  onHomeClick: (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => void;
+  plantsArray: Plant[];
 }
+
+interface CardProductProps {
+  key: number;
+  name: string;
+  image: string;
+  description: string;
+  cost: string;
+  index: number;
+}
+
+interface CartItemProps {
+  onContinueShopping: (
+    e: React.MouseEvent<HTMLAnchorElement, MouseEvent>
+  ) => void;
+}
+
 // Assuming you have a plantsArray.js file with plant data
 function ProductList({ onHomeClick }) {
   const [showCart, setShowCart] = useState(false);
-  const [showPlants, setShowPlants] = useState(false); // State to control the visibility of the About Us page
+  const [addedToCart, setAddedToCart] = useState({});
+  const [showPlants, setShowPlants] = useState(false);
+  const categories = Array.from(
+    new Set(plantsArray.map((plant: { category: string }) => plant.category))
+  );
 
+  const [selectedCategory, setSelectedCategory] = useState(categories[0]);
 
   const handleHomeClick = (e) => {
     e.preventDefault();
@@ -24,6 +51,7 @@ function ProductList({ onHomeClick }) {
     e.preventDefault();
     setShowCart(true); // Set showCart to true when cart icon is clicked
   };
+
   const handlePlantsClick = (e) => {
     e.preventDefault();
     setShowPlants(true); // Set showAboutUs to true when "About Us" link is clicked
@@ -34,26 +62,43 @@ function ProductList({ onHomeClick }) {
     e.preventDefault();
     setShowCart(false);
   };
-  const plants: Array<Plant> = plantsArray?.plants;
-console.table(plants);
+  const handleChangeCategory = ( e ) => {
+    e.preventDefault();
+    setSelectedCategory( categories[e.target.value] );
+  };
+
+  useEffect(() => {
+    const selected = categories.indexOf(selectedCategory);
+    console.table( selected);
+  }, [selectedCategory]);
+
   return (
     <div className="relative min-h-screen bg-green-100">
-      <NarBar handleCartClick={handleCartClick} count={1234} />
+      <NarBar
+        handleCartClick={handleCartClick}
+        count={1234}
+        categories={categories}
+        selectedCategory={selectedCategory}
+        handleChangeCategory={handleChangeCategory}
+      />
       {!showCart ? (
-        <div className="pt-80">
-          <div className="product-grid">
-            xxxxx
-            {/* {plants.map( ( { name, image, description, cost, id } ) => {
+        <div className="pt-40">
+          <div className="flex flex-row gap-4">
+            {plantsArray.map( ( plant: Plant ) => {
+              const { name, image, description, cost, id } = plant?.plants;
+
               return (
-                <div key={id} className="product-card">
-                  <img src={image} alt={name} />
-                  <h3>{name}</h3>
-                  <p>{description}</p>
-                  <p>${cost}</p>
-                  <button>Add to Cart</button>
-                </div>
-              )
-            })} */}
+                <CardProduct
+                  key={id}
+                  name={name}
+                  image={image}
+                  description={description}
+                  cost={cost}
+                  index={id}
+                  handleAddToCart={handleCartClick}
+                />
+              );
+            })}
           </div>
         </div>
       ) : (
