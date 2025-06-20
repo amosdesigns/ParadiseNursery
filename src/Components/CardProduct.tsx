@@ -20,7 +20,7 @@ const CardProduct = ({
       <div className="px-6 py-4">
         <h3 className="font-bold text-xl mb-2">{name}</h3>
         <p className="text-gray-700 text-base">{description}</p>
-        <p className="text-gray-700 font-bold text-xl">{cost}</p>
+        <p className="text-gray-700 font-bold text-xl">${cost}</p>
       </div>
       <div className="px-6 pt-4 pb-4">
         <button

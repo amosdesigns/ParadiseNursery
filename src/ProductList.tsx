@@ -3,11 +3,14 @@ import CartItem from "./CartItem";
 import plantsArray from "./data/plantsArray";
 import NarBar from "./NarBar";
 import CardProduct from "./Components/CardProduct";
+import { useDispatch } from "react-redux";
+import { addItem } from "./Reducers/CartSlice.ts"; // Import the Redux action to add an item to the cart
 
 type Plant = {
-  cost: string;
+  cost: number;
   name: string;
   description: string;
+  quantity: number;
   image: string;
   id: string;
 };
@@ -45,11 +48,8 @@ function ProductList({ onHomeClick }) {
     new Set(plantsArray.map((plant: { plants: Plant[] }) => plant.plants))
   );
 
-  const [selectedCategory, setSelectedCategory] = useState( 0);
+  const [selectedCategory, setSelectedCategory] = useState(0);
 
-
-
- 
   const handleHomeClick = (e) => {
     e.preventDefault();
     onHomeClick();
@@ -70,13 +70,19 @@ function ProductList({ onHomeClick }) {
     e.preventDefault();
     setShowCart(false);
   };
-  const handleChangeCategory = ( e ) => {
+
+  const handleChangeCategory = (e) => {
     e.preventDefault();
-    setSelectedCategory( e.target.value );
+    setSelectedCategory(e.target.value);
   };
-
-  
-
+const handleAddToCart = (product) => {
+  dispatch(addItem(product)); // Dispatch the action to add the product to the cart (Redux action)
+  setAddedToCart((prevState) => ({
+    // Update the local state to reflect that the product has been added
+    ...prevState, // Spread the previous state to retain existing entries
+    [product.name]: true, // Set the current product's name as a key with value 'true' to mark it as added
+  }));
+  };
   return (
     <div className="relative min-h-screen bg-green-100">
       <NarBar
@@ -98,7 +104,7 @@ function ProductList({ onHomeClick }) {
                   description={plant.description}
                   cost={plant.cost}
                   index={plant.id}
-                  handleAddToCart={handleCartClick}
+                  handleAddToCart={handleAddToCart}
                 />
               );
             })}
