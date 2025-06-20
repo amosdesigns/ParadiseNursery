@@ -2,11 +2,11 @@ import { useState } from "react";
 import ProductList from "./ProductList";
 import AboutUs from "./AboutUs";
 
-
 function App() {
   const [showProductList, setShowProductList] = useState(false);
 
   const handleGetStartedClick = () => {
+    console.log("Get Started clicked");
     setShowProductList(true);
   };
 
@@ -16,27 +16,34 @@ function App() {
 
   return (
     <div className="app-container">
-      <div className={`landing-page ${showProductList ? "fade-out" : ""}`}>
-        <div className="background-image"></div>
-        <div className="content">
-          <div className="landing_content">
-            <h1>Welcome To Paradise Nursery</h1>
-            <div className="divider"></div>
-            <p>Where Green Meets Serenity</p>
-            <button
-              className="get-started-button"
-              onClick={handleGetStartedClick}
-            >
-              Get Started
-            </button>
-          </div>
-          <div className="aboutus_container">
-            <AboutUs />
-          </div>
+      <div
+        className={`flex flex-row ${
+          showProductList ? "hidden" : ""
+        }`}
+      >
+        <div className="flex flex-col items-center justify-center h-screen w-[30%] p-8">
+          <h1 className="font-bold text-sans text-white text-6xl">
+            Welcome To <br />
+            Paradise Nursery
+          </h1>
+
+          <p className="font-sans text-lg text-white">
+            Where Green Meets Serenity
+          </p>
+          <button
+            className="bg-green-950 text-white p-4 rounded mt-4 hover:bg-green-700 transition-colors duration-300 "
+            onClick={handleGetStartedClick}
+          >
+            Get Started
+          </button>
+        </div>
+        <div className="flex flex-col items-center justify-center h-screen-[50%] mt-16 mb-16 w-[60%] text-white p-8 backdrop-blur-xl">
+          <AboutUs />
         </div>
       </div>
+
       <div
-        className={`product-list-container ${showProductList ? "visible" : ""}`}
+        className={`product-list-container ${showProductList ? "" : "hidden"}`}
       >
         <ProductList onHomeClick={handleHomeClick} />
       </div>

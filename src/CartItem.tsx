@@ -23,7 +23,7 @@ const CartItem = ({ onContinueShopping }) => {
 
   return (
     <div className="cart-container">
-      <h2 style={{ color: "black" }}>
+      <h2 className="text-2xl font-bold mb-4 text-black pt-40">
         Total Cart Amount: ${calculateTotalAmount()}
       </h2>
       <div>
@@ -63,19 +63,18 @@ const CartItem = ({ onContinueShopping }) => {
           </div>
         ))}
       </div>
-      <div
-        style={{ marginTop: "20px", color: "black" }}
-        className="total_cart_amount"
-      ></div>
+      <div className="mt-5 text-black"></div>
       <div className="continue_shopping_btn">
         <button
-          className="get-started-button"
+          className="bg-green-950 text-white p-4 rounded mt-4 hover:bg-green-700 transition-colors duration-300"
           onClick={(e) => handleContinueShopping(e)}
         >
           Continue Shopping
         </button>
         <br />
-        <button className="get-started-button1">Checkout</button>
+        <button className="get-started-button1bg-green-950 text-white p-4 rounded mt-4 hover:bg-green-700 transition-colors duration-300">
+          Checkout
+        </button>
       </div>
     </div>
   );

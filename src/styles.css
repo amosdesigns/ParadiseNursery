@@ -1,0 +1,9 @@
+@import "tailwindcss";
+.app-container{
+  background-image: url('./assets/plantmain.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  height: 100vh;
+  width: 100%;
+}

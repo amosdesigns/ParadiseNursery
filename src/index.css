@@ -1,8 +1,0 @@
-@import "tailwindcss";
-
-#root{
-  @apply flex flex-col items-center justify-center min-h-screen bg-gray-100;
-}
-.app-container{
-  @apply bg-pink-500;
-}
