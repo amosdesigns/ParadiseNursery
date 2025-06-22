@@ -1,4 +1,13 @@
- const plantsArray = [
+type Plant = {
+  cost: number;
+  name: string;
+  description: string;
+  quantity: number;
+  image: string;
+  id: string;
+};
+
+const plantsArray = [
   {
     category: "Air Purifying Plants",
     plants: [
@@ -297,5 +306,14 @@
       },
     ],
   },
-];
+ ];
+
+ export const categories = Array.from(
+  new Set(plantsArray.map((plant: { category: string }) => plant.category))
+);
+
+export const plants = Array.from(
+  new Set(plantsArray.map((plant: { plants: Plant[] }) => plant.plants))
+);
+
 export default plantsArray;

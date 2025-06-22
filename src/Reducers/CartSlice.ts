@@ -1,5 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 
+
 export const CartSlice = createSlice({
   name: 'cart',
   initialState: {
@@ -7,17 +8,11 @@ export const CartSlice = createSlice({
   },
   reducers: {
     addItem: (state, action) => {
-      const item = action.payload; // Get the item from the action payload
-      const existingItem = state.items.find((i) => i.id === item.id); // Check if the item already exists in the cart
-
-      if (existingItem) {
-        // If the item already exists, update its quantity
-        existingItem.quantity += item.quantity;
-      } else {
-        // If the item does not exist, add it to the cart
-        state.items.push({ ...item, quantity: item.quantity || 1 });
-      }
-      // Optionally, you can also handle cases where the item quantity is not provided
+      const { payload: index } = action;
+      // add payload to items array
+      // Assuming index is the item ID or some identifier
+      state.items.push(index); 
+     
     },
     removeItem: (state, action) => {
     },
