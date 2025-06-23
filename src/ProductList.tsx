@@ -1,6 +1,6 @@
 import React, { useState, useEffect, use } from "react";
 import CartItem from "./CartItem";
-import plantsArray, {categories, plants} from "./data/plantsArray";
+import plantsArray, {categories, plants, type PlantsArray, type Plant} from "./data/plantsArray";
 import NarBar from "./NarBar";
 import CardProduct from "./Components/CardProduct";
 import { useSelector, useDispatch } from "react-redux";
@@ -9,14 +9,6 @@ import { addItem } from "./Reducers/CartSlice.ts";
 // Import the Redux action to add an item to the cart
 // const cartItems = useSelector((state) => state.cart);
 
-type Plant = {
-  cost: number;
-  name: string;
-  description: string;
-  quantity: number;
-  image: string;
-  id: string;
-};
 
 interface ProductListProps {
   onHomeClick: (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => void;
