@@ -6,7 +6,8 @@ const CardProduct = ({
   cost,
   index,
   handleAddToCart,
-}) => {
+} ) => {
+  const item = { "name":name,"image" :image, " description":description, "cost":cost, "id":index };
   return (
     <div key={index} className="max-w-sm rounded overflow-hidden  bg-amber-100">
       <div className="overflow-clip">
@@ -25,7 +26,7 @@ const CardProduct = ({
       <div className="px-6 pt-4 pb-4">
         <button
           className="flex flex-col items-center w-full bg-green-500 hover:bg-green-600 text-white px-7 py-4 rounded-full shadow-lg"
-          onClick={() => handleAddToCart( {index} )}
+          onClick={() => handleAddToCart( item )}
         >
           Add to Cart
         </button>
