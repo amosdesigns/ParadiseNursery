@@ -20,6 +20,7 @@ interface CardProductProps {
   name: string;
   image: string;
   description: string;
+  stockLevel?: number;
   cost: string;
   index: number;
 }
