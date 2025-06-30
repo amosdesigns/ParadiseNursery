@@ -7,7 +7,14 @@ const CardProduct = ({
   index,
   handleAddToCart,
 } ) => {
-  const item = { "name":name,"image" :image, " description":description, "cost":cost, "id":index };
+  const item = {
+    name: name,
+    image: image,
+    quantity: 1,
+    description: description,
+    cost: cost,
+    id: index,
+  };
   return (
     <div key={index} className="max-w-sm rounded overflow-hidden  bg-amber-100">
       <div className="overflow-clip">

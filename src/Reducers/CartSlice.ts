@@ -1,26 +1,47 @@
 import { createSlice } from '@reduxjs/toolkit';
+import { type Plant } from '../data/plantsArray';
 
+interface CartState {
+  items: Plant[];
+}
+
+const initialState: CartState = {
+  items: [],
+};
 
 export const CartSlice = createSlice({
   name: 'cart',
-  initialState: {
-    items: [], // Initialize items as an empty array
-  },
+  initialState,
   reducers: {
+    // Removed totalNumItems and totalCost from reducers. Use selectors instead.
     addItem: (state, action) => {
-      const { payload: index } = action;
-      // add payload to items array
-      // Assuming index is the item ID or some identifier
-      state.items.push(index); 
-     
+      const { payload: item }: { payload: Plant } = action;
+      state.items.push(item);
     },
-    removeItem: (state, action) => {
+    removeItemFromCart: (state, action) => {
+      const itemId = action.payload;
+      state.items = state.items.filter((cartItem: Plant) => cartItem.id !== itemId);
     },
-    updateQuantity: (state, action) => {
+    increaseQuantity: (state, action) => {
+      const item = action.payload;
+      const existingItem = state.items.find((cartItem: Plant) => cartItem.id === item);
+      if (existingItem) {
+          existingItem.quantity += 1;
+      }
     },
-  },
+    decreaseQuantity: (state, action) => {
+      const item = action.payload;
+      const existingItem = state.items.find((cartItem: Plant) => cartItem.id === item);
+      if (existingItem && existingItem.quantity > 1) {
+          existingItem.quantity -= 1;
+      } else if (existingItem && existingItem.quantity === 1) {
+          state.items = state.items.filter((cartItem: Plant) => cartItem.id !== item);
+      }
+    },
+  }
 });
 
-export const { addItem, removeItem, updateQuantity } = CartSlice.actions;
+
+export const { addItem, removeItemFromCart, increaseQuantity, decreaseQuantity } = CartSlice.actions;
 
 export default CartSlice.reducer;

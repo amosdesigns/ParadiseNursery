@@ -1,6 +1,11 @@
 import React, { useState, useEffect, use } from "react";
 import CartItem from "./CartItem";
-import plantsArray, {categories, plants, type PlantsArray, type Plant} from "./data/plantsArray";
+import plantsArray, {
+  categories,
+  plants,
+  type PlantsArray,
+  type Plant,
+} from "./data/plantsArray";
 import NarBar from "./NarBar";
 import CardProduct from "./Components/CardProduct";
 import { useSelector, useDispatch } from "react-redux";
@@ -8,7 +13,6 @@ import { addItem } from "./Reducers/CartSlice.ts";
 
 // Import the Redux action to add an item to the cart
 // const cartItems = useSelector((state) => state.cart);
-
 
 interface ProductListProps {
   onHomeClick: (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => void;
@@ -35,18 +39,8 @@ interface CartItemProps {
 function ProductList({ onHomeClick }) {
   const dispatch = useDispatch();
   const [showCart, setShowCart] = useState(false);
-  const [addedToCart, setAddedToCart] = useState({});
   const [showPlants, setShowPlants] = useState(false);
-  // const categories = Array.from(
-  //   new Set(plantsArray.map((plant: { category: string }) => plant.category))
-  // );
-
-  // const plants = Array.from(
-  //   new Set(plantsArray.map((plant: { plants: Plant[] }) => plant.plants))
-  // );
-
   const [selectedCategory, setSelectedCategory] = useState(0);
-
   const cartItems = useSelector((state) => state.cart);
 
   const handleHomeClick = (e) => {
@@ -75,17 +69,11 @@ function ProductList({ onHomeClick }) {
     setSelectedCategory(e.target.value);
   };
 
-  const handleAddToCart = (product) => {
-    dispatch(addItem(product)); // Dispatch the action to add the product to the cart (Redux action)
-    setAddedToCart((prevState) => ({
-      // Update the local state to reflect that the product has been added
-      ...prevState, // Spread the previous state to retain existing entries
-      [product.name]: true, // Set the current product's name as a key with value 'true' to mark it as added
-    }));
+  const handleAddToCart = (product: { name: any }) => {
+    dispatch(addItem(product));
   };
 
   const itemsInCart = cartItems.items.length; // Get the number of items in the cart
-  console.log("Items in Cart:", cartItems.items);
 
   return (
     <div className="relative min-h-screen bg-green-100">
