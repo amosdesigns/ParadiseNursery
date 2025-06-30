@@ -12,20 +12,24 @@ interface RootState {
     items: Plant[];
   };
 }
-
-const CartItem = () => {
+interface CartItemProps {
+  onContinueShopping: ( e: React.MouseEvent<HTMLAnchorElement> ) => void;
+  totalNumItems: number;
+}
+const CartItem = ({ onContinueShopping , totalNumItems}: CartItemProps) => {
   const products: Plant[] = useSelector((state: RootState) => state.cart.items);
   const dispatch = useDispatch();
 
-  // Calculate total amount for all products in the cart
   const calculateTotalAmount = () => {
-    // If you want to calculate the total cost of all products in the cart
-    return products.reduce( ( total: number, product: Plant ) => {
-      return total + ( product.cost || 0 ) * ( product.quantity || 1 );
-    }, 0 );
+    return products.reduce((total: number, product: Plant) => {
+      return total + (product.cost || 0) * (product.quantity || 1);
+    }, 0);
   };
 
-  const handleContinueShopping = () => {};
+  const handleContinueShopping = ( e: React.MouseEvent<HTMLAnchorElement> ) => {
+    e.preventDefault();
+    onContinueShopping(e);
+  };
 
   const handleIncrement = (
     e: React.MouseEvent<HTMLButtonElement>,
@@ -47,6 +51,12 @@ const CartItem = () => {
     dispatch(removeItemFromCart(itemId));
   };
 
+  // const totalNumItems = () => {
+  //   return products.reduce(
+  //     (total, product) => total + (product.quantity || 1),
+  //     0
+  //   );
+  // };
   return (
     <div className="bg-white">
       <div className="mx-auto max-w-2xl px-4 py-16 sm:px-6 sm:py-24 lg:px-0">
@@ -139,10 +149,9 @@ const CartItem = () => {
               <dl className="space-y-4">
                 <div className="flex items-center justify-between">
                   <dt className="text-base font-medium text-gray-900">
-                    Subtotal
-                    {/* {totalNumItems() > 1
-                      ? " (" + totalNumItems() + " items)"
-                      : ""} */}
+                    {totalNumItems > 1
+                      ? " (" + totalNumItems + " items)"
+                      : ""}
                   </dt>
                   <dd className="ml-4 text-base font-medium text-gray-900">
                     <span className="text-gray-500">Total:</span> $
@@ -170,7 +179,8 @@ const CartItem = () => {
                 <a
                   href="#"
                   className="font-medium text-indigo-600 hover:text-indigo-500"
-                >
+                  onClick={(e)=>handleContinueShopping(e)}
+                  aria-label="Continue Shopping">
                   Continue Shopping
                   <span aria-hidden="true"> &rarr;</span>
                 </a>

@@ -16,7 +16,13 @@ export const CartSlice = createSlice({
     // Removed totalNumItems and totalCost from reducers. Use selectors instead.
     addItem: (state, action) => {
       const { payload: item }: { payload: Plant } = action;
-      state.items.push(item);
+      //duplicate check
+      const existingItem = state.items.find((cartItem: Plant) => cartItem.id === item.id);
+      if (existingItem) {
+        existingItem.quantity += item.quantity;
+      } else {
+        state.items.push(item);
+      }
     },
     removeItemFromCart: (state, action) => {
       const itemId = action.payload;
