@@ -51,12 +51,12 @@ const CartItem = ({ onContinueShopping , totalNumItems}: CartItemProps) => {
     dispatch(removeItemFromCart(itemId));
   };
 
-  // const totalNumItems = () => {
-  //   return products.reduce(
-  //     (total, product) => total + (product.quantity || 1),
-  //     0
-  //   );
-  // };
+
+  function handleCheckout(event: React.MouseEvent<HTMLButtonElement, MouseEvent>): void {
+    event.preventDefault();
+    alert("Proceeding to checkout! - coming soon.");
+  }
+
   return (
     <div className="bg-white">
       <div className="mx-auto max-w-2xl px-4 py-16 sm:px-6 sm:py-24 lg:px-0">
@@ -166,6 +166,7 @@ const CartItem = ({ onContinueShopping , totalNumItems}: CartItemProps) => {
 
             <div className="mt-10">
               <button
+                onClick={handleCheckout}
                 type="submit"
                 className="w-full rounded-md border border-transparent bg-indigo-600 px-4 py-3 text-base font-medium text-white shadow-xs hover:bg-indigo-700 focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-gray-50 focus:outline-hidden"
               >
